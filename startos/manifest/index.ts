@@ -13,11 +13,11 @@ export const manifest = setupManifest({
   volumes: ['main', 'sites', 'db'],
   images: {
     erpnext: {
-      source: { dockerTag: 'frappe/erpnext:v16.61.0' },
+      source: { dockerTag: 'frappe/erpnext:v16.62.0' },
       arch: ['x86_64', 'aarch64'],
     },
     mariadb: {
-      source: { dockerTag: 'mariadb:11.8.9' },
+      source: { dockerTag: 'mariadb:11.8.10' },
       arch: ['x86_64', 'aarch64'],
     },
     redis: {
