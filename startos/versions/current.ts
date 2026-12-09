@@ -1,53 +1,53 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '16.62.0:0',
+  version: '16.63.0:0',
   releaseNotes: {
-    en_US: `Updated ERPNext to 16.62.0.
+    en_US: `Updated ERPNext to 16.63.0.
 
-- New: Standard Cost valuation method, with fixed per-item rates and variance accounts
-- New: BOM Browser page showing every level of a bill of materials in one tree
-- New: option to turn off operations and Job Cards in Manufacturing Settings; sites already using them keep it on
-- Fixes across accounting, selling, buying, stock, manufacturing, subcontracting and projects, including tighter permission checks on invoices, payments, portal pages and employee search
-- Security: Plaid access tokens are now stored as protected passwords, and guests can no longer open Issue records from the website
+- Changed: custom API rows in Financial Report Templates only run methods registered by an installed app; a report using an unregistered method stops and names the row
+- New: a Complete Work Order Based On setting in Manufacturing Settings decides whether process loss counts toward completing a Work Order
+- New: Sales Orders created from a Quotation, and Purchase Orders from a Supplier Quotation, can exceed the quoted quantity, with a warning
+- Fixes across accounting, selling, buying, stock, point of sale and manufacturing, including stricter permission and company checks on reports and invoices, and sanitized terms and conditions on customer order pages
+- Lower memory use and faster stock, purchase and sales order processing
 
-[Full release notes](https://github.com/frappe/erpnext/releases/tag/v16.62.0)`,
-    es_ES: `ERPNext actualizado a 16.62.0.
+[Full release notes](https://github.com/frappe/erpnext/releases/tag/v16.63.0)`,
+    es_ES: `ERPNext actualizado a 16.63.0.
 
-- Nuevo: método de valoración Costo estándar, con tarifas fijas por artículo y cuentas de variación
-- Nuevo: página Explorador de LdM que muestra todos los niveles de una lista de materiales en un solo árbol
-- Nuevo: opción para desactivar operaciones y Tarjetas de Trabajo en la Configuración de Fabricación; los sitios que ya las usan la mantienen activada
-- Correcciones en contabilidad, ventas, compras, inventario, fabricación, subcontratación y proyectos, con controles de permisos más estrictos en facturas, pagos, páginas del portal y búsqueda de empleados
-- Seguridad: los tokens de acceso de Plaid se guardan ahora como contraseñas protegidas, y los invitados ya no pueden abrir registros de Incidencias desde el sitio web
+- Cambio: las filas de API personalizadas en las Plantillas de informes financieros solo ejecutan métodos registrados por una aplicación instalada; un informe que use un método no registrado se detiene e indica la fila
+- Nuevo: el ajuste Completar orden de trabajo según, en la Configuración de fabricación, decide si la pérdida de proceso cuenta para completar una Orden de trabajo
+- Nuevo: las Órdenes de venta creadas desde una Cotización, y las Órdenes de compra desde una Cotización de proveedor, pueden superar la cantidad cotizada, con un aviso
+- Correcciones en contabilidad, ventas, compras, inventario, punto de venta y fabricación, con controles de permisos y de empresa más estrictos en informes y facturas, y términos y condiciones saneados en las páginas de pedidos de clientes
+- Menor uso de memoria y procesamiento más rápido de inventario, compras y órdenes de venta
 
-[Notas completas](https://github.com/frappe/erpnext/releases/tag/v16.62.0)`,
-    de_DE: `ERPNext auf 16.62.0 aktualisiert.
+[Notas completas](https://github.com/frappe/erpnext/releases/tag/v16.63.0)`,
+    de_DE: `ERPNext auf 16.63.0 aktualisiert.
 
-- Neu: Bewertungsmethode Standardkosten mit festen Sätzen je Artikel und Abweichungskonten
-- Neu: Stücklisten-Browser, der alle Ebenen einer Stückliste in einem Baum zeigt
-- Neu: Option in den Fertigungseinstellungen, Arbeitsgänge und Arbeitskarten abzuschalten; Sites, die sie bereits nutzen, behalten sie aktiviert
-- Korrekturen in Buchhaltung, Verkauf, Einkauf, Lager, Fertigung, Fremdfertigung und Projekten, darunter strengere Berechtigungsprüfungen bei Rechnungen, Zahlungen, Portalseiten und der Mitarbeitersuche
-- Sicherheit: Plaid-Zugriffstoken werden jetzt als geschützte Passwörter gespeichert, und Gäste können Vorgänge (Issues) nicht mehr über die Website öffnen
+- Geändert: benutzerdefinierte API-Zeilen in Finanzberichtsvorlagen führen nur noch Methoden aus, die eine installierte App registriert; ein Bericht mit einer nicht registrierten Methode bricht ab und nennt die Zeile
+- Neu: die Einstellung „Arbeitsauftrag abschließen basierend auf“ in den Fertigungseinstellungen legt fest, ob Prozessverluste zum Abschluss eines Arbeitsauftrags zählen
+- Neu: aus einem Angebot erstellte Kundenaufträge und aus einem Lieferantenangebot erstellte Bestellungen dürfen die angebotene Menge mit einer Warnung überschreiten
+- Korrekturen in Buchhaltung, Verkauf, Einkauf, Lager, Kasse und Fertigung, darunter strengere Berechtigungs- und Unternehmensprüfungen bei Berichten und Rechnungen sowie bereinigte Geschäftsbedingungen auf Kundenauftragsseiten
+- Geringerer Speicherverbrauch und schnellere Verarbeitung von Lager, Einkauf und Kundenaufträgen
 
-[Vollständige Versionshinweise](https://github.com/frappe/erpnext/releases/tag/v16.62.0)`,
-    pl_PL: `Zaktualizowano ERPNext do 16.62.0.
+[Vollständige Versionshinweise](https://github.com/frappe/erpnext/releases/tag/v16.63.0)`,
+    pl_PL: `Zaktualizowano ERPNext do 16.63.0.
 
-- Nowość: metoda wyceny Koszt standardowy, ze stałymi stawkami dla towarów i kontami odchyleń
-- Nowość: strona Przeglądarka BOM pokazująca wszystkie poziomy zestawienia materiałów w jednym drzewie
-- Nowość: opcja wyłączenia operacji i Kart pracy w Ustawieniach produkcji; witryny, które już z nich korzystają, zachowują ją włączoną
-- Poprawki w księgowości, sprzedaży, zakupach, magazynie, produkcji, podwykonawstwie i projektach, w tym ściślejsze sprawdzanie uprawnień do faktur, płatności, stron portalu i wyszukiwania pracowników
-- Bezpieczeństwo: tokeny dostępu Plaid są teraz przechowywane jako chronione hasła, a goście nie mogą już otwierać Zgłoszeń ze strony internetowej
+- Zmiana: niestandardowe wiersze API w Szablonach raportów finansowych uruchamiają tylko metody zarejestrowane przez zainstalowaną aplikację; raport używający niezarejestrowanej metody zatrzymuje się i wskazuje wiersz
+- Nowość: ustawienie Zakończ zlecenie produkcyjne na podstawie w Ustawieniach produkcji decyduje, czy straty procesowe liczą się do zakończenia Zlecenia produkcyjnego
+- Nowość: Zamówienia sprzedaży utworzone z Oferty oraz Zamówienia zakupu utworzone z Oferty dostawcy mogą przekroczyć oferowaną ilość, z ostrzeżeniem
+- Poprawki w księgowości, sprzedaży, zakupach, magazynie, punkcie sprzedaży i produkcji, w tym ściślejsze sprawdzanie uprawnień i firmy w raportach i fakturach oraz oczyszczone warunki handlowe na stronach zamówień klientów
+- Mniejsze zużycie pamięci i szybsze przetwarzanie magazynu, zakupów i zamówień sprzedaży
 
-[Pełne informacje o wydaniu](https://github.com/frappe/erpnext/releases/tag/v16.62.0)`,
-    fr_FR: `Mise à jour d'ERPNext vers 16.62.0.
+[Pełne informacje o wydaniu](https://github.com/frappe/erpnext/releases/tag/v16.63.0)`,
+    fr_FR: `Mise à jour d'ERPNext vers 16.63.0.
 
-- Nouveau : méthode de valorisation Coût standard, avec des taux fixes par article et des comptes d'écart
-- Nouveau : page Navigateur de nomenclature affichant tous les niveaux d'une nomenclature dans un seul arbre
-- Nouveau : option pour désactiver les opérations et les Fiches de travail dans les Paramètres de fabrication ; les sites qui les utilisent déjà la gardent activée
-- Corrections en comptabilité, ventes, achats, stocks, fabrication, sous-traitance et projets, dont des contrôles d'autorisation plus stricts sur les factures, paiements, pages du portail et la recherche d'employés
-- Sécurité : les jetons d'accès Plaid sont désormais stockés comme mots de passe protégés, et les invités ne peuvent plus ouvrir les tickets depuis le site web
+- Modifié : les lignes d'API personnalisées des Modèles de rapport financier n'exécutent plus que des méthodes enregistrées par une application installée ; un rapport utilisant une méthode non enregistrée s'arrête et indique la ligne
+- Nouveau : le paramètre Terminer l'ordre de fabrication selon, dans les Paramètres de fabrication, décide si les pertes de processus comptent pour terminer un Ordre de fabrication
+- Nouveau : les Commandes client créées depuis un Devis, et les Bons de commande créés depuis un Devis fournisseur, peuvent dépasser la quantité du devis, avec un avertissement
+- Corrections en comptabilité, ventes, achats, stocks, point de vente et fabrication, dont des contrôles d'autorisation et de société plus stricts sur les rapports et factures, et des conditions générales assainies sur les pages de commande client
+- Moins de mémoire utilisée et traitement plus rapide des stocks, des achats et des commandes client
 
-[Notes de version complètes](https://github.com/frappe/erpnext/releases/tag/v16.62.0)`,
+[Notes de version complètes](https://github.com/frappe/erpnext/releases/tag/v16.63.0)`,
   },
   migrations: {
     up: async ({ effects }) => {},

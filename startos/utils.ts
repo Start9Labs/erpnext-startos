@@ -20,14 +20,14 @@ export const dbDir = '/var/lib/mysql'
 export const frappeOwner = '1000:0'
 
 export const sitesMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'sites',
+  volume: sdk.volumes.sites,
   subpath: null,
   mountpoint: sitesDir,
   readonly: false,
 })
 
 export const dbMount = sdk.Mounts.of().mountVolume({
-  volumeId: 'db',
+  volume: sdk.volumes.db,
   subpath: null,
   mountpoint: dbDir,
   readonly: false,
@@ -44,7 +44,7 @@ export const getSeedSub = (effects: T.Effects, name: string) =>
     effects,
     { imageId: 'erpnext' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'sites',
+      volume: sdk.volumes.sites,
       subpath: null,
       mountpoint: seedMountpoint,
       readonly: false,

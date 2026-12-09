@@ -13,7 +13,7 @@ export const manifest = setupManifest({
   volumes: ['main', 'sites', 'db'],
   images: {
     erpnext: {
-      source: { dockerTag: 'frappe/erpnext:v16.62.0' },
+      source: { dockerTag: 'frappe/erpnext:v16.63.0' },
       arch: ['x86_64', 'aarch64'],
     },
     mariadb: {
@@ -21,7 +21,7 @@ export const manifest = setupManifest({
       arch: ['x86_64', 'aarch64'],
     },
     redis: {
-      source: { dockerTag: 'redis:8.6.8-alpine' },
+      source: { dockerTag: 'redis:8.6.10-alpine' },
       arch: ['x86_64', 'aarch64'],
     },
   },
