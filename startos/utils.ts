@@ -98,6 +98,8 @@ export const getFrontendEnv = () => ({
   BACKEND: `127.0.0.1:${backendPort}`,
   SOCKETIO: `127.0.0.1:${socketioPort}`,
   FRAPPE_SITE_NAME_HEADER: siteName,
+  // nginx answers 403 to Socket.IO over HTTPS without this.
+  TRUST_UPSTREAM_FORWARDED_PROTO: 'on',
   UPSTREAM_REAL_IP_ADDRESS: '127.0.0.1',
   UPSTREAM_REAL_IP_HEADER: 'X-Forwarded-For',
   UPSTREAM_REAL_IP_RECURSIVE: 'off',
@@ -114,8 +116,9 @@ export const configuratorScript = [
   `bench set-config -g redis_queue redis://127.0.0.1:${redisQueuePort}`,
   `bench set-config -g redis_socketio redis://127.0.0.1:${redisQueuePort}`,
   `bench set-config -gp socketio_port ${socketioPort}`,
+  `bench set-config -g webserver_host 127.0.0.1`,
   `bench set-config -gp webserver_port ${backendPort}`,
-  `bench set-config -g chromium_path /usr/bin/chromium-headless-shell`,
+  `bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell`,
 ].join(' && ')
 
 type Sub = Awaited<ReturnType<typeof sdk.SubContainer.of>>

@@ -77,9 +77,9 @@ nginx 8080.
 - `mariadb`: `MYSQL_ROOT_PASSWORD` (generated at install, stored in `store.json`),
   `MARIADB_AUTO_UPGRADE`
 - `backend`: `GUNICORN_WORKERS`, `GUNICORN_THREADS`, `GUNICORN_TIMEOUT`
-- `frontend`: `BACKEND`, `SOCKETIO`, `FRAPPE_SITE_NAME_HEADER`, `UPSTREAM_REAL_IP_ADDRESS`,
-  `UPSTREAM_REAL_IP_HEADER`, `UPSTREAM_REAL_IP_RECURSIVE`, `PROXY_READ_TIMEOUT`,
-  `CLIENT_MAX_BODY_SIZE`
+- `frontend`: `BACKEND`, `SOCKETIO`, `FRAPPE_SITE_NAME_HEADER`,
+  `TRUST_UPSTREAM_FORWARDED_PROTO`, `UPSTREAM_REAL_IP_ADDRESS`, `UPSTREAM_REAL_IP_HEADER`,
+  `UPSTREAM_REAL_IP_RECURSIVE`, `PROXY_READ_TIMEOUT`, `CLIENT_MAX_BODY_SIZE`
 - `smtp`: `SMTP_FIELDS` — the Email Account field set, as JSON
 - install and password-set only: `DB_ROOT_PASSWORD`, `ADMIN_PASSWORD`,
   `NEW_ADMIN_PASSWORD` — passed through the environment so credentials never appear in a
@@ -115,8 +115,8 @@ never reads this file; it is the package's own record.
 
 ERPNext's own configuration lives in `sites/common_site_config.json` inside the `sites`
 volume, which has no file model. The `configurator` oneshot re-asserts the database host
-and port, the three redis URLs, the socket.io port and the chromium path on **every**
-start, so hand edits to those keys do not survive a restart. Every other key in that file —
+and port, the three redis URLs, the socket.io port, the backend host and port that socket.io
+authenticates against, and the chromium path on **every** start, so hand edits to those keys do not survive a restart. Every other key in that file —
 anything ERPNext or the user writes — is seeded once and then belongs to them.
 
 ## Dependencies
@@ -129,7 +129,9 @@ One interface: `ui`, an HTTP web interface served by nginx on port 8080. It serv
 ERPNext desk, the login screen and the REST API under the same origin.
 
 nginx is configured with a fixed site name header, so the single site answers on every
-address StartOS offers it rather than on one hostname.
+address StartOS offers it rather than on one hostname. It trusts the `X-Forwarded-Proto`
+header StartOS sets on HTTPS connections, and rejects socket.io requests whose `Origin` does
+not match the address and scheme being served.
 
 ## Installation and First-Run Flow
 
@@ -281,6 +283,7 @@ startos_managed_env_vars:
     'BACKEND',
     'SOCKETIO',
     'FRAPPE_SITE_NAME_HEADER',
+    'TRUST_UPSTREAM_FORWARDED_PROTO',
     'UPSTREAM_REAL_IP_ADDRESS',
     'UPSTREAM_REAL_IP_HEADER',
     'UPSTREAM_REAL_IP_RECURSIVE',
